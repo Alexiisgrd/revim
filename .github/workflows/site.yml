@@ -59,3 +59,26 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+  # The commands of the home page, as a reader runs them.
+  live-windows:
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    runs-on: windows-latest
+    steps:
+      - run: ${{ matrix.shell }} -NoProfile -Command "$s = irm https://alexiisgrd.github.io/revim/install.ps1; if ($s -isnot [string]) { throw 'not a text' }; & ([scriptblock]::Create($s)) -Yes; if ((Get-ChildItem $HOME/vimfiles/bundle).Count -ne 17) { throw 'plugins missing' }"
+        shell: cmd
+      - run: echo 1| ${{ matrix.shell }} -NoProfile -Command "$env:REVIM_HOME = (New-Item -ItemType Directory $env:TEMP/home2).FullName; irm https://alexiisgrd.github.io/revim/install.ps1 | iex; if ((Get-ChildItem $env:TEMP/home2/vimfiles/bundle).Count -ne 17) { throw 'plugins missing' }"
+        shell: cmd
+  live-unix:
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: curl -fsSL https://alexiisgrd.github.io/revim/install.sh | bash
+      - run: test "$(ls ~/.vim/bundle | wc -l)" -eq 17

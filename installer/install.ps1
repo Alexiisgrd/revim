@@ -200,6 +200,15 @@ switch ($Manager) {
   'dein' { $f = Join-Path $Dein 'repos/github.com/Shougo/dein.vim'; if (-not $Known -and -not (Test-Path -LiteralPath $f)) { $Boot = @{ Url = 'https://github.com/Shougo/dein.vim'; To = $f } } }
 }
 
+# Move-Item stops half way with hidden or read-only files (.git) when a folder
+# cannot simply be renamed, for example from one drive to another.
+function Move-Safely([string]$from, [string]$to) {
+  if (Test-Path -LiteralPath $from -PathType Leaf) { Move-Item -LiteralPath $from -Destination $to -Force; return }
+  if (-not $env:REVIM_COPY) { try { [IO.Directory]::Move($from, $to); return } catch { } }
+  Copy-Item -LiteralPath $from -Destination $to -Recurse -Force
+  Remove-Item -LiteralPath $from -Recurse -Force
+}
+
 # ---- download, away from your files ------------------------------------------------
 
 $Stage = Join-Path ([IO.Path]::GetTempPath()) ('revim-' + [guid]::NewGuid().ToString('N'))
@@ -320,7 +329,7 @@ try {
       $b = In ('vim-backup-' + (Get-Date -Format 'yyyy-MM-dd')); if (Test-Path -LiteralPath $b) { $b += Get-Date -Format '-HHmmss' }
       New-Item -ItemType Directory -Path $b | Out-Null; $script:Backup = $b
     }
-    if ($Copy) { Copy-Item -LiteralPath $p -Destination $script:Backup } else { Move-Item -LiteralPath $p -Destination $script:Backup }
+    if ($Copy) { Copy-Item -LiteralPath $p -Destination $script:Backup } else { Move-Safely $p (Join-Path $script:Backup (Split-Path $p -Leaf)) }
   }
   if ($Mode -eq 'all') {
     if ($HadRc -and (Split-Path $VimRc) -ne $VimDir) { Save $VimRc }
@@ -328,8 +337,8 @@ try {
   } elseif ($HadRc -and $Change) { if ($Mode -eq 'config') { Save $VimRc } else { Save $VimRc -Copy } }
 
   New-Item -ItemType Directory -Force -Path $Dest | Out-Null
-  if ($Boot) { New-Item -ItemType Directory -Force -Path (Split-Path $Boot.To) | Out-Null; Move-Item -LiteralPath (Join-Path $Stage 'manager') -Destination $Boot.To }
-  foreach ($p in $Get) { Move-Item -LiteralPath (Join-Path $Stage $p) -Destination (Join-Path $Dest $p) }
+  if ($Boot) { New-Item -ItemType Directory -Force -Path (Split-Path $Boot.To) | Out-Null; Move-Safely (Join-Path $Stage 'manager') $Boot.To }
+  foreach ($p in $Get) { Move-Safely (Join-Path $Stage $p) (Join-Path $Dest $p) }
   if ($Change) {
     New-Item -ItemType Directory -Force -Path (Split-Path $VimRc) | Out-Null
     [IO.File]::WriteAllText($VimRc, (($New -join $Eol) + $Eol), $Raw)

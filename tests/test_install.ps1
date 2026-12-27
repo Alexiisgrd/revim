@@ -51,6 +51,15 @@ Test 'keep plug' { param($h)
 Test 'replace all' { param($h)
   Put "$h/vimfiles/bundle/foo/plugin/foo.vim" "let g:loaded_foo = 1`n"; Put "$h/_vimrc" "execute pathogen#infect()`n"
   & $install -Yes -Mode all 6>$null; Loads $h; Check (-not (Test-Path "$h/vimfiles/bundle/foo")) 'foo is still there'; Check (Test-Path "$h/vim-backup*/vimfiles/bundle/foo") 'foo is lost' }
+Test 'copy, not rename' { param($h) $env:REVIM_COPY = '1'
+  Put "$h/vimfiles/bundle/foo/.git/x" "x"; Put "$h/vimfiles/bundle/foo/plugin/foo.vim" "let g:loaded_foo = 1`n"; Put "$h/_vimrc" "execute pathogen#infect()`n"
+  if ($onWindows) { $g = Get-Item -Force "$h/vimfiles/bundle/foo/.git"; $g.Attributes = 'Hidden, Directory'; (Get-Item "$h/vimfiles/bundle/foo/.git/x").IsReadOnly = $true }
+  try { & $install -Yes -Mode all 6>$null } finally { $env:REVIM_COPY = '' }
+  Loads $h; Check (Test-Path "$h/vim-backup*/vimfiles/bundle/foo/.git/x") 'foo is lost'; Check (-not (Test-Path "$h/vimfiles/bundle/foo")) 'foo is still there' }
+if ($onWindows -and (Test-Path 'D:\')) {
+  Test 'another drive' { param($h) $d = 'D:\revim-home'; New-Item -ItemType Directory $d | Out-Null; $env:REVIM_HOME = $d
+    try { & $install -Yes 6>$null; Check ((Get-ChildItem "$d/vimfiles/bundle").Count -eq $plugins.Count) 'plugins missing'; Loads $d } finally { Remove-Item $d -Recurse -Force } }
+}
 Test 'failed download' { param($h)
   Put "$h/_vimrc" "set tabstop=3`n"; $was = $env:REVIM_SOURCE; $env:REVIM_SOURCE = 'http://localhost:9/nowhere'; $failed = $false
   try { & $install -Yes -Mode all 6>$null } catch { $failed = $true } finally { $env:REVIM_SOURCE = $was }

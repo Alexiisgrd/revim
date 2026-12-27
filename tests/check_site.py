@@ -49,7 +49,7 @@ class Page(HTMLParser):
         if s.stack and s.stack[-1] == "title": s.title += d
         if s.stack and s.stack[-1] == "script" and d.strip().startswith(("{", "[")): s.ld.append(json.loads(d))
 
-pages = {f: Page(f) for f in sorted(D.rglob("*.html"))}
+pages = {f: Page(f) for f in sorted(D.rglob("*.html")) if not f.name.startswith("google")}   # not the proof for Search Console
 def target(u):
     """The file an address of the site leads to."""
     p = urlparse(u).path

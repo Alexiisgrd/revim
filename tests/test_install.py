@@ -118,7 +118,7 @@ def old_vim_menu(h):
 
 PATHO = "\" mine\nexecute pathogen#infect()\nsyntax on\nset tabstop=3\n"
 def patho(h):
-    subprocess.run(["curl", "-fsSL", "--create-dirs", "-o", h.dir / ".vim/autoload/pathogen.vim", "https://raw.githubusercontent.com/tpope/vim-pathogen/master/autoload/pathogen.vim"], check=True)
+    subprocess.run(["curl", "-fsSL", "--retry", "5", "--create-dirs", "-o", h.dir / ".vim/autoload/pathogen.vim", "https://raw.githubusercontent.com/tpope/vim-pathogen/master/autoload/pathogen.vim"], check=True)
     h.write(".vimrc", PATHO); h.plugin(".vim/bundle")
 @test
 def pathogen_keep(h):
@@ -135,7 +135,7 @@ def pathogen_all(h):
 
 PLUG = "set nocompatible\n\" call plug#end()\ncall plug#begin('~/.vim/mine')\nPlug 'x/foo'\ncall plug#end()\nset tabstop=3\n"
 def plug(h):
-    subprocess.run(["curl", "-fsSL", "--create-dirs", "-o", h.dir / ".vim/autoload/plug.vim", "https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim"], check=True)
+    subprocess.run(["curl", "-fsSL", "--retry", "5", "--create-dirs", "-o", h.dir / ".vim/autoload/plug.vim", "https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim"], check=True)
     h.write(".vimrc", PLUG); h.plugin(".vim/mine")
 @test
 def plug_keep(h):

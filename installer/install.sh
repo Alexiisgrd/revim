@@ -286,7 +286,7 @@ if command -v git >/dev/null 2>&1; then
   if [ "$(uname -s)" = Darwin ] && [ "$(command -v git)" = /usr/bin/git ] && ! xcode-select -p >/dev/null 2>&1; then GIT=0; fi
 fi
 fetch() {   # fetch ADDRESS FILE
-  if command -v curl >/dev/null 2>&1; then curl -fsSL --retry 2 -o "$2" "$1"; else wget -qO "$2" "$1"; fi
+  if command -v curl >/dev/null 2>&1; then curl -fsSL --retry 3 --retry 2 -o "$2" "$1"; else wget -qO "$2" "$1"; fi
 }
 repo() {    # repo ADDRESS FOLDER
   if [ $GIT = 1 ] && GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' git clone -q --depth 1 "$1" "$2" </dev/null 2>"$2.log"; then return 0; fi

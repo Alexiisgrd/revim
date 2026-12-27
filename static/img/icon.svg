@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>ReVim</title>
+<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f6b45"/><stop offset="1" stop-color="#0d3524"/></linearGradient>
+<linearGradient id="m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5dce3"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#g)"/>
+<g fill="url(#m)"><path d="M6 13H17V18H15.500V46H17V51H6V46H7.500V18H6Z"/>
+<path fill-rule="evenodd" d="M15 15H20A10 10 0 0 1 24.500 34L29.500 46H31V51H20.500V46H21.500L17.500 35H15ZM15 21.500V28.500H19.500A3.500 3.500 0 0 0 19.500 21.500Z"/>
+<path d="M31 13H42V18H40.800L45.500 37L50.200 18H49V13H60V18H58.400L50.500 46H52V51H39V46H40.500L32.600 18H31Z"/></g>
+<g transform="translate(54 60.5) rotate(0) scale(.22)"><path d="M0 0C-3 -5 -12 -7 -19 -3C-18 -10 -22 -16 -29 -19C-21 -22 -14 -25 -13 -31C-8 -31 -3 -40 0 -50C3 -40 8 -31 13 -31C14 -25 21 -22 29 -19C22 -16 18 -10 19 -3C12 -7 3 -5 0 0Z" fill="#9bd65f" stroke="#0d3524" stroke-width="4" stroke-linejoin="round"/></g></svg>

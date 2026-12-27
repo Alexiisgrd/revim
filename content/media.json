@@ -1,0 +1,454 @@
+{
+ "vim-bar-tender/bar.png": [
+  587,
+  318
+ ],
+ "vim-bar-tender/block.png": [
+  587,
+  318
+ ],
+ "vim-bar-tender/demo.gif": [
+  550,
+  292
+ ],
+ "vim-bar-tender/thumb.webp": [
+  560,
+  280
+ ],
+ "vim-bar-tender/tuner.png": [
+  931,
+  578
+ ],
+ "vim-branch-manager/demo.gif": [
+  785,
+  346
+ ],
+ "vim-branch-manager/thumb.webp": [
+  600,
+  300
+ ],
+ "vim-branch-manager/tuner.png": [
+  895,
+  578
+ ],
+ "vim-branch-manager/vim80.png": [
+  895,
+  378
+ ],
+ "vim-branch-manager/windows.png": [
+  895,
+  538
+ ],
+ "vim-coolor/accents-256.png": [
+  1509,
+  438
+ ],
+ "vim-coolor/accents.png": [
+  1509,
+  438
+ ],
+ "vim-coolor/config.png": [
+  1382,
+  318
+ ],
+ "vim-coolor/editor.png": [
+  1093,
+  738
+ ],
+ "vim-coolor/filter.png": [
+  1093,
+  738
+ ],
+ "vim-coolor/formats.png": [
+  1382,
+  598
+ ],
+ "vim-coolor/gallery-classics.png": [
+  1502,
+  1659
+ ],
+ "vim-coolor/gallery-dark.png": [
+  1502,
+  1665
+ ],
+ "vim-coolor/gallery-light.png": [
+  1502,
+  1003
+ ],
+ "vim-coolor/groups.png": [
+  1093,
+  738
+ ],
+ "vim-coolor/languages-vim80.png": [
+  1202,
+  578
+ ],
+ "vim-coolor/markup-languages.png": [
+  1382,
+  558
+ ],
+ "vim-coolor/markup.png": [
+  1382,
+  458
+ ],
+ "vim-coolor/picker.png": [
+  1093,
+  738
+ ],
+ "vim-coolor/same-data.png": [
+  1382,
+  518
+ ],
+ "vim-coolor/schemes.png": [
+  1872,
+  478
+ ],
+ "vim-coolor/templates.png": [
+  1202,
+  498
+ ],
+ "vim-coolor/theme-file.png": [
+  1093,
+  738
+ ],
+ "vim-coolor/themes-vim80.png": [
+  1093,
+  738
+ ],
+ "vim-coolor/themes.gif": [
+  1093,
+  738
+ ],
+ "vim-coolor/thumb.webp": [
+  550,
+  275
+ ],
+ "vim-coolor/tuner-themes.png": [
+  1093,
+  738
+ ],
+ "vim-coolor/tuner.png": [
+  786,
+  498
+ ],
+ "vim-coolor/vimrc.png": [
+  1093,
+  738
+ ],
+ "vim-dent-o-matic/after.png": [
+  732,
+  558
+ ],
+ "vim-dent-o-matic/before.png": [
+  732,
+  558
+ ],
+ "vim-dent-o-matic/demo.gif": [
+  684,
+  508
+ ],
+ "vim-dent-o-matic/thumb.webp": [
+  600,
+  300
+ ],
+ "vim-dent-o-matic/tuner.png": [
+  931,
+  578
+ ],
+ "vim-eye-con/filter.png": [
+  1021,
+  578
+ ],
+ "vim-eye-con/icons.png": [
+  1021,
+  658
+ ],
+ "vim-eye-con/statusline.png": [
+  1021,
+  378
+ ],
+ "vim-eye-con/thumb.webp": [
+  720,
+  360
+ ],
+ "vim-eye-con/tuner.png": [
+  1021,
+  658
+ ],
+ "vim-eye-con/vim80.png": [
+  1021,
+  658
+ ],
+ "vim-git-a-clue/demo.gif": [
+  785,
+  382
+ ],
+ "vim-git-a-clue/netrw.png": [
+  840,
+  418
+ ],
+ "vim-git-a-clue/thumb.webp": [
+  600,
+  300
+ ],
+ "vim-git-a-clue/tuner.png": [
+  840,
+  498
+ ],
+ "vim-git-a-clue/vim80.png": [
+  840,
+  418
+ ],
+ "vim-gutter-gossip/demo.gif": [
+  785,
+  382
+ ],
+ "vim-gutter-gossip/status.png": [
+  840,
+  418
+ ],
+ "vim-gutter-gossip/thumb.webp": [
+  600,
+  300
+ ],
+ "vim-gutter-gossip/tuner.png": [
+  840,
+  498
+ ],
+ "vim-gutter-gossip/vim80.png": [
+  840,
+  418
+ ],
+ "vim-indentist/guides.png": [
+  1021,
+  458
+ ],
+ "vim-indentist/thumb.webp": [
+  640,
+  320
+ ],
+ "vim-indentist/tuner.png": [
+  931,
+  498
+ ],
+ "vim-indentist/vim80.png": [
+  750,
+  338
+ ],
+ "vim-keeping-tabs/demo.gif": [
+  785,
+  310
+ ],
+ "vim-keeping-tabs/focus.png": [
+  931,
+  378
+ ],
+ "vim-keeping-tabs/many.png": [
+  840,
+  338
+ ],
+ "vim-keeping-tabs/name.png": [
+  786,
+  358
+ ],
+ "vim-keeping-tabs/thumb.webp": [
+  560,
+  280
+ ],
+ "vim-keeping-tabs/tuner.png": [
+  931,
+  738
+ ],
+ "vim-keeping-tabs/vim80.png": [
+  840,
+  338
+ ],
+ "vim-lspkit/completion.png": [
+  858,
+  538
+ ],
+ "vim-lspkit/diagnostics.png": [
+  858,
+  538
+ ],
+ "vim-lspkit/hover.png": [
+  858,
+  538
+ ],
+ "vim-lspkit/info.png": [
+  858,
+  538
+ ],
+ "vim-lspkit/thumb.webp": [
+  660,
+  330
+ ],
+ "vim-lspkit/with-coolor.png": [
+  858,
+  538
+ ],
+ "vim-mark-my-words/demo.gif": [
+  889,
+  568
+ ],
+ "vim-mark-my-words/menu.png": [
+  1147,
+  898
+ ],
+ "vim-mark-my-words/reader.png": [
+  1147,
+  898
+ ],
+ "vim-mark-my-words/thumb.webp": [
+  577,
+  288
+ ],
+ "vim-mark-my-words/tuner.png": [
+  1147,
+  658
+ ],
+ "vim-mark-my-words/vim80.png": [
+  1147,
+  898
+ ],
+ "vim-pair-pressure/demo.gif": [
+  587,
+  238
+ ],
+ "vim-pair-pressure/thumb.webp": [
+  416,
+  208
+ ],
+ "vim-pair-pressure/tuner.png": [
+  786,
+  418
+ ],
+ "vim-pair-pressure/vim80.png": [
+  587,
+  238
+ ],
+ "vim-spacefind/demo.gif": [
+  895,
+  578
+ ],
+ "vim-spacefind/files.png": [
+  895,
+  578
+ ],
+ "vim-spacefind/grep.png": [
+  895,
+  578
+ ],
+ "vim-spacefind/thumb.webp": [
+  690,
+  345
+ ],
+ "vim-spacefind/vim80.png": [
+  895,
+  578
+ ],
+ "vim-status-quo/demo.gif": [
+  785,
+  346
+ ],
+ "vim-status-quo/thumb.webp": [
+  600,
+  300
+ ],
+ "vim-status-quo/tuner.png": [
+  931,
+  618
+ ],
+ "vim-status-quo/vim80.png": [
+  931,
+  378
+ ],
+ "vim-status-quo/windows.png": [
+  931,
+  538
+ ],
+ "vim-tick-talk/demo.gif": [
+  785,
+  346
+ ],
+ "vim-tick-talk/statusline.png": [
+  840,
+  378
+ ],
+ "vim-tick-talk/thumb.webp": [
+  756,
+  378
+ ],
+ "vim-tick-talk/tuner.png": [
+  840,
+  578
+ ],
+ "vim-tick-talk/vim80.png": [
+  840,
+  378
+ ],
+ "vim-tree-mendous/explorer.png": [
+  931,
+  538
+ ],
+ "vim-tree-mendous/keys.png": [
+  931,
+  538
+ ],
+ "vim-tree-mendous/thumb.webp": [
+  640,
+  320
+ ],
+ "vim-tree-mendous/tuner.png": [
+  931,
+  578
+ ],
+ "vim-tree-mendous/vim80.png": [
+  931,
+  538
+ ],
+ "vim-tuner/choices.png": [
+  1093,
+  738
+ ],
+ "vim-tuner/demo.gif": [
+  931,
+  658
+ ],
+ "vim-tuner/disable.png": [
+  931,
+  658
+ ],
+ "vim-tuner/french.png": [
+  1039,
+  618
+ ],
+ "vim-tuner/options.png": [
+  931,
+  658
+ ],
+ "vim-tuner/plugins.png": [
+  931,
+  658
+ ],
+ "vim-tuner/search.png": [
+  931,
+  658
+ ],
+ "vim-tuner/thumb.webp": [
+  730,
+  365
+ ],
+ "vim-tuner/vim-options.png": [
+  931,
+  658
+ ],
+ "vim-tuner/vim80.png": [
+  931,
+  658
+ ],
+ "vim-tuner/vimrc.png": [
+  931,
+  658
+ ]
+}

@@ -83,6 +83,7 @@ for f, p in pages.items():
     if not any(x["@type"] == "BreadcrumbList" for d in p.ld for x in (d if isinstance(d, list) else [d])): bad.append(f"{n}: no BreadcrumbList")
 locs = re.findall(r"<loc>(.*?)</loc>", (D / "sitemap.xml").read_text())
 if sorted(locs) != sorted(p.canon for p in pages.values() if p.canon): bad.append("the sitemap and the pages differ")
+if re.findall(r"<loc>(.*?)</loc>", (D / "sitemap-revim.xml").read_text()) != locs or (D / "pages.txt").read_text().split() != locs: bad.append("the sitemaps differ")
 for f in ("install.sh", "install.ps1"):
     s = (D / f).read_bytes()
     if b"@BASE@" in s or not s.isascii(): bad.append(f"{f}: not ready")

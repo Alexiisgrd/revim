@@ -280,6 +280,11 @@ def build():
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{absolute(url(l, n))}"/>' for h, l in (("en", "en"), ("fr", "fr"), ("x-default", "en")))
         sm += "".join(f"<url><loc>{absolute(url(l, n))}</loc>{alts}</url>\n" for l in ("en", "fr"))
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{sm}</urlset>\n')
+    # The same list, plain, under other names: Search Console can hold on to a failed address.
+    # The languages are in the head of each page.
+    locs = [absolute(url(l, n)) for n in [""] + ORDER for l in ("en", "fr")]
+    write("sitemap-revim.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in locs) + "</urlset>\n")
+    write("pages.txt", "\n".join(locs) + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(".nojekyll", "")
     if config.DOMAIN: write("CNAME", config.DOMAIN + "\n")

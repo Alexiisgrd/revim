@@ -21,7 +21,7 @@ with sync_playwright() as p:
         tmp.write_text(html); pg.set_viewport_size({"width": w, "height": h}); pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready")
         return Image.open(io.BytesIO(pg.screenshot(omit_background=clear)))
     def jpg(name, html): shot(f"<meta charset=utf-8><style>{CSS}</style>{html}").convert("RGB").save(S / f"og/{name}.jpg", quality=84, optimize=True, progressive=True)
-    jpg("home", f'<div style="text-align:center;padding:46px 90px"><img src="{uri("img/logo-static.svg")}" width="1000"><p style="font-size:36px;margin-top:22px">17 Vim plugins that work from Vim 8.0</p></div>')
+    jpg("home", f'<div style="text-align:center;padding:46px 90px"><img src="{uri("img/logo-static.svg")}" width="1000"><p style="font-size:36px;margin-top:22px">19 Vim plugins that work from Vim 8.0</p></div>')
     for n, d in PLUGINS.items():
         jpg(n, f'<div style="padding:52px 64px"><img src="{uri("img/logo-static.svg")}" style="position:absolute;right:56px;top:44px" width="230"><h1>{n}</h1><p style="margin-top:14px;max-width:800px">{d["en"]["lede"]}</p></div>'
                f'<img src="{uri(main_picture(n))}" style="position:absolute;left:64px;top:250px;width:1072px;border-radius:12px 12px 0 0">')

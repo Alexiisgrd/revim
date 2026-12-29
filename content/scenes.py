@@ -107,6 +107,13 @@ S = {
     status("web.pp [+]", "{{L in2|sp:2 | puppet}}").replace("{{L in2|sp:2 | puppet}} }}", "}}{{L in2|sp:2 | puppet}}{{L| }}"), "{{ in3|DentOMatic: 5 lines changed}}"]),
 "vim-pair-pressure": dict(rows=numbered([
     "{{c|<menu>}}", "  {{c flow1|<item id=}}{{r flow1|\"1\"}}{{c flow1|>}}{{ flow3|tea}}{{c in2|</item>}}", "{{c|</menu>}}"]) + ["{{k|~}}"] * 5 + ["{{L|" + pad("demo.xml [+]", 40) + "}}"]),
+"vim-size-matters": dict(rows=[pad(l, 14) + "{{" + ("G" if i == 3 else "k") + " x1=8||}}{{ x1=8| " + r + "}}" for i, (l, r) in enumerate([
+    ("{{o|~/coffee/}}", "local M = {}"), ("{{b|+}} assets/", ""), ("{{b|-}} src/", "function M.brew(cups)"), ("{{k||}} {{g|[lua]}} brew", "  local water = cups * 2"),
+    ("{{k||}} {{g|[lua]}} cup", "  return cups, water"), ("{{o|[make]}}", "end"), ("{{g|[md]}}", ""), ("{{k|~}}", "return M")])] + ["{{k|[file] Tree}}  {{M x1=8| N }}{{L x1=8| [lua] brew.lua   4:1 }}"]),
+"vim-pilot-light": dict(rows=[pad(l, 19) + "{{k in2||}}" + r for l, r in [
+    ("{{b|def}} {{c|coffee}}():", "{{b in2|def}} {{c in2|coffee}}{{ in2|():}}"), ("  {{k|# the price}}", "{{k in2|  # the price}}"), ("  {{b|return}} {{r|1.5}}", "{{b in2|  return}} {{g in3|2.0}}"), ("", ""),
+    ("{{b|def}} {{c|tea}}():", "{{b in2|def}} {{c in2|tea}}{{ in2|():}}"), ("  {{b|return}} {{o|1.2}}", "{{b in2|  return}} {{o in2|1.2}}"), ("{{k|~}}", "{{k in2|~}}")]]
+    + ["{{L| now: menu.py       }}{{L in2|" + pad("proposed   y / n", 20) + "}}", "{{y type1|> a coffee is 2.0, not 1.5}}{{g in4|  -> yes}}"]),
 }
 
 def scene(name):

@@ -28,7 +28,8 @@ THUMBS = {
     "vim-tick-talk": ("statusline.png", 84, 0, 756), "vim-keeping-tabs": ("demo.gif", 0, 30, 560),
     "vim-gutter-gossip": ("status.png", 0, 30, 600), "vim-git-a-clue": ("demo.gif", 0, 30, 600),
     "vim-lspkit": ("with-coolor.png", 0, 190, 660), "vim-dent-o-matic": ("after.png", 0, 30, 600),
-    "vim-pair-pressure": ("vim80.png", 0, 30, 416),
+    "vim-pair-pressure": ("vim80.png", 0, 30, 416), "vim-size-matters": ("resized.png", 0, 30, 660),
+    "vim-pilot-light": ("diff.png", 0, 30, 760),
 }
 
 def thumb(name):

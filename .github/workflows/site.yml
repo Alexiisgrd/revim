@@ -68,9 +68,9 @@ jobs:
         shell: [powershell, pwsh]
     runs-on: windows-latest
     steps:
-      - run: ${{ matrix.shell }} -NoProfile -Command "$s = irm https://alexiisgrd.github.io/revim/install.ps1?${{ github.sha }}; if ($s -isnot [string]) { throw 'not a text' }; & ([scriptblock]::Create($s)) -Yes; if ((Get-ChildItem $HOME/vimfiles/bundle).Count -ne 17) { throw 'plugins missing' }"
+      - run: ${{ matrix.shell }} -NoProfile -Command "$s = irm https://alexiisgrd.github.io/revim/install.ps1?${{ github.sha }}; if ($s -isnot [string]) { throw 'not a text' }; & ([scriptblock]::Create($s)) -Yes; if ((Get-ChildItem $HOME/vimfiles/bundle).Count -ne 19) { throw 'plugins missing' }"
         shell: cmd
-      - run: echo 1| ${{ matrix.shell }} -NoProfile -Command "$env:REVIM_HOME = (New-Item -ItemType Directory $env:TEMP/home2).FullName; irm https://alexiisgrd.github.io/revim/install.ps1?${{ github.sha }} | iex; if ((Get-ChildItem $env:TEMP/home2/vimfiles/bundle).Count -ne 17) { throw 'plugins missing' }"
+      - run: echo 1| ${{ matrix.shell }} -NoProfile -Command "$env:REVIM_HOME = (New-Item -ItemType Directory $env:TEMP/home2).FullName; irm https://alexiisgrd.github.io/revim/install.ps1?${{ github.sha }} | iex; if ((Get-ChildItem $env:TEMP/home2/vimfiles/bundle).Count -ne 19) { throw 'plugins missing' }"
         shell: cmd
   live-unix:
     needs: publish
@@ -81,4 +81,4 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - run: curl -fsSL https://alexiisgrd.github.io/revim/install.sh?${{ github.sha }} | bash
-      - run: test "$(ls ~/.vim/bundle | wc -l)" -eq 17
+      - run: test "$(ls ~/.vim/bundle | wc -l)" -eq 19

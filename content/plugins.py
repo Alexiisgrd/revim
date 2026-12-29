@@ -12,16 +12,16 @@ GROUPS = [
      ["vim-spacefind", "vim-tuner", "vim-coolor"]),
     ("read", {"en": ("Reading and seeing", "What is on the screen, easier to follow."),
               "fr": ("Lire et voir", "Un écran plus facile à suivre.")},
-     ["vim-tree-mendous", "vim-mark-my-words", "vim-eye-con", "vim-indentist", "vim-bar-tender"]),
+     ["vim-tree-mendous", "vim-mark-my-words", "vim-eye-con", "vim-indentist", "vim-bar-tender", "vim-size-matters"]),
     ("status", {"en": ("Status line and tabs", "Where you are, at the top and bottom of the screen."),
                 "fr": ("Barre d'état et onglets", "Où vous en êtes, en haut et en bas de l'écran.")},
      ["vim-status-quo", "vim-branch-manager", "vim-tick-talk", "vim-keeping-tabs"]),
     ("git", {"en": ("Git", "What changed, without leaving the editor."),
              "fr": ("Git", "Ce qui a changé, sans quitter l'éditeur.")},
      ["vim-gutter-gossip", "vim-git-a-clue"]),
-    ("code", {"en": ("Writing code", "Linters, language servers, indentation, brackets."),
-              "fr": ("Écrire du code", "Linters, serveurs de langage, indentation, parenthèses.")},
-     ["vim-lspkit", "vim-dent-o-matic", "vim-pair-pressure"]),
+    ("code", {"en": ("Writing code", "Linters, language servers, indentation, brackets, a coding agent."),
+              "fr": ("Écrire du code", "Linters, serveurs de langage, indentation, parenthèses, agent de code.")},
+     ["vim-lspkit", "vim-dent-o-matic", "vim-pair-pressure", "vim-pilot-light"]),
 ]
 
 PLUGINS = {
@@ -330,4 +330,40 @@ PLUGINS = {
                 "vim-pair-pressure les ferme pendant la saisie et passe par-dessus le caractère fermant. Une apostrophe reste une apostrophe, et vos propres raccourcis ne sont pas touchés."],
     "needs": "Vim 8.0 ou plus.",
     "alt": "Des parenthèses et des balises HTML qui se ferment toutes seules pendant la saisie dans Vim"}},
+
+"vim-size-matters": {"cmd": ":SizeMatters", "en": {
+    "title": "vim-size-matters - Vim plugin to resize windows by mouse",
+    "desc": "Resize the windows of Vim with the mouse, in the terminal too: drag a status line or a separator. Nothing to set, works from Vim 8.0.",
+    "card": "Resize the windows with the mouse, in the terminal too.",
+    "lede": "Drag a status line or a separator, and the window follows. In the terminal too.",
+    "problem": ["In many terminals, Terminal.app of macOS among them, Vim only hears the clicks of the mouse. You drag the edge of a window and nothing moves.",
+                "vim-size-matters sets `'ttymouse'` to a mode that tells the moves, when the terminal can. If you have set `'mouse'` or `'ttymouse'` yourself, your choice is kept, and `:SizeMatters` puts everything back as it was."],
+    "needs": "Vim 8.0 or later, and a terminal that tells the moves of the mouse.",
+    "alt": "Vim windows resized with the mouse, by dragging the separators and the status lines"}, "fr": {
+    "title": "vim-size-matters - plugin Vim : redimensionner à la souris",
+    "desc": "Changez la taille des fenêtres de Vim à la souris, aussi dans le terminal : faites glisser une ligne d'état ou un séparateur. Dès Vim 8.0.",
+    "card": "Changer la taille des fenêtres à la souris, aussi dans le terminal.",
+    "lede": "Faites glisser une ligne d'état ou un séparateur, et la fenêtre suit. Dans le terminal aussi.",
+    "problem": ["Dans beaucoup de terminaux, dont Terminal.app de macOS, Vim n'entend que les clics de la souris. On fait glisser le bord d'une fenêtre et rien ne bouge.",
+                "vim-size-matters règle `'ttymouse'` sur un mode qui transmet les mouvements, quand le terminal le peut. Si vous avez réglé `'mouse'` ou `'ttymouse'` vous-même, votre choix est gardé, et `:SizeMatters` remet tout comme avant."],
+    "needs": "Vim 8.0 ou plus, et un terminal qui transmet les mouvements de la souris.",
+    "alt": "Des fenêtres de Vim redimensionnées à la souris, en faisant glisser les séparateurs et les lignes d'état"}},
+
+"vim-pilot-light": {"cmd": ":PilotLight", "en": {
+    "title": "vim-pilot-light - Vim plugin for coding agents (ACP)",
+    "desc": "Talk to a coding agent from Vim through ACP: OpenCode, Gemini CLI, Goose and others. Each change is shown in diff mode. From Vim 8.0.",
+    "card": "Ask a coding agent for a change, see it in diff mode, say yes or no.",
+    "lede": "Ask a coding agent for a small change, see it in Vim's diff mode, and say yes or no.",
+    "problem": ["Working with a coding agent often means a second window, and finding out afterwards what it did to your files.",
+                "vim-pilot-light brings the conversation into a side panel of Vim, and each change into a diff. If the agent wrote to a file without asking, you see that too, and one key puts the file back. It speaks the Agent Client Protocol, so you choose the agent."],
+    "needs": "Vim 8.0 or later with +job, +channel and +timers, and an agent that speaks ACP.",
+    "alt": "The vim-pilot-light panel on the right of a Python file, with a request and the answer of the agent"}, "fr": {
+    "title": "vim-pilot-light - plugin Vim pour les agents de code (ACP)",
+    "desc": "Parlez à un agent de code depuis Vim, par ACP : OpenCode, Gemini CLI, Goose et d'autres. Chaque changement est montré en diff. Dès Vim 8.0.",
+    "card": "Demander un changement à un agent de code, le voir en mode diff, dire oui ou non.",
+    "lede": "Demandez un petit changement à un agent de code, voyez-le dans le mode diff de Vim, et dites oui ou non.",
+    "problem": ["Travailler avec un agent de code, c'est souvent une deuxième fenêtre, et découvrir après coup ce qu'il a fait de vos fichiers.",
+                "vim-pilot-light amène la conversation dans un panneau à côté du code, et chaque changement dans un diff. Si l'agent a écrit dans un fichier sans demander, vous le voyez aussi, et une touche remet le fichier comme avant. Il parle l'Agent Client Protocol : l'agent, c'est vous qui le choisissez."],
+    "needs": "Vim 8.0 ou plus avec +job, +channel et +timers, et un agent qui parle ACP.",
+    "alt": "Le panneau de vim-pilot-light à droite d'un fichier Python, avec une demande et la réponse de l'agent"}},
 }

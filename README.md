@@ -1,6 +1,6 @@
 # ReVim
 
-The site of [ReVim](https://alexiisgrd.github.io/revim/): 17 Vim plugins that work
+The site of [ReVim](https://alexiisgrd.github.io/revim/): 19 Vim plugins that work
 from Vim 8.0, and the script that installs them.
 
 ```sh

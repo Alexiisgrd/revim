@@ -136,10 +136,10 @@ def hero_file(name):
     return re.search(r"!\[[^\]]*\]\(assets/([^)]+)\)", (ROOT / f"content/readme/{name}/README.md").read_text())[1]
 
 # ---- who uses whom, drawn: the list next to it says it in words ----------------
-RING = {"eye-con": (50, 5), "tree-mendous": (76, 12), "git-a-clue": (86, 27), "spacefind": (87, 42), "mark-my-words": (85, 57), "pair-pressure": (85, 72), "bar-tender": (77, 87),
-        "gutter-gossip": (54, 95), "indentist": (30, 91), "dent-o-matic": (17, 77), "tick-talk": (12, 63), "branch-manager": (15, 49), "status-quo": (12, 35), "lspkit": (13, 21), "keeping-tabs": (25, 9)}
+RING = {"eye-con": (50, 3), "tree-mendous": (76, 13), "git-a-clue": (85, 25), "spacefind": (88, 37), "mark-my-words": (86, 49), "size-matters": (87, 61), "pair-pressure": (85, 73), "bar-tender": (78, 86),
+        "gutter-gossip": (53, 97), "indentist": (28, 86.5), "dent-o-matic": (17, 76), "tick-talk": (12, 65.5), "branch-manager": (15, 55), "status-quo": (12, 44.5), "pilot-light": (13, 33.5), "lspkit": (14, 22.5), "keeping-tabs": (25, 12)}
 USES = [("tree-mendous", "eye-con"), ("keeping-tabs", "eye-con"), ("status-quo", "eye-con"), ("status-quo", "branch-manager"), ("status-quo", "tick-talk"),
-        ("status-quo", "dent-o-matic"), ("indentist", "dent-o-matic"), ("keeping-tabs", "lspkit"), ("tree-mendous", "git-a-clue")]
+        ("status-quo", "dent-o-matic"), ("status-quo", "pilot-light"), ("indentist", "dent-o-matic"), ("keeping-tabs", "lspkit"), ("tree-mendous", "git-a-clue")]
 def network():
     at = dict(RING)
     at.update({"tuner": (50, 37), "coolor": (50, 63)})
